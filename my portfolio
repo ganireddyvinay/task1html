@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinay Ganireddy - Fresh Front-End Developer</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root {
+            --primary-green: #00ff99;
+            --dark-bg: #121212;
+            --dark-card-bg: #1a1a1a;
+            --text-light: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --border-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Global Reusable Styles --- */
+        .section-padding {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+
+        .section-title {
+            color: var(--primary-green);
+            font-weight: 700;
+            margin-bottom: 4rem;
+            text-align: center;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-green);
+            border-radius: 5px;
+            animation: lineDraw 1.5s ease-out;
+        }
+        
+        /* --- Navbar Styling --- */
+        .navbar {
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(18, 18, 18, 0.95) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar-brand {
+            color: var(--primary-green) !important;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-link {
+            /* Ensures all nav links start with the light text color by default */
+            color: var(--text-light) !important; 
+            position: relative;
+            margin-bottom: 5px; 
+            transition: color 0.3s, transform 0.2s;
+            width: fit-content; 
+        }
+
+        /* New: Underline Slide Animation on Hover */
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-green);
+            transform: translateX(-50%);
+            transition: width 0.3s ease-out;
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+
+        /* FIX: Navigation Hover - Changed to green color as requested */
+        .nav-link:hover {
+            color: var(--primary-green) !important; 
+            transform: translateY(-2px); 
+        }
+        
+        /* Active link remains green and lifted */
+        .nav-link.active {
+            /* Only links with the active class are green by default */
+            color: var(--primary-green) !important; 
+            transform: translateY(-2px);
+        }
+        
+        /* Active link has a persistent underline using ::after */
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 2px;
+            background-color: var(--primary-green);
+            animation: navUnderline 0.5s ease;
+        }
+        
+        /* Hide the hover underline on the active link so it doesn't double-up */
+        .nav-link.active:hover::before {
+            width: 0;
+        }
+
+
+        /* --- Hero Section Styling --- */
+        .hero-section {
+            background-color: var(--dark-card-bg);
+            padding-top: 8rem;
+            padding-bottom: 6rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-section h1 {
+            color: var(--primary-green);
+            font-size: 3.8rem;
+            font-weight: bold;
+            opacity: 0;
+            animation: fadeInTop 1s ease-out forwards 0.2s;
+        }
+
+        .hero-section .lead {
+            font-size: 1.6rem;
+            opacity: 0;
+            /* Lead paragraph animation delay */
+            animation: fadeInTop 1s ease-out forwards 0.4s;
+            /* Make sure the lead text is bolded for impact */
+            font-weight: 600; 
+            color: var(--text-light); /* Ensure high contrast */
+        }
+
+        /* Base style for subsequent text lines to manage opacity */
+        .hero-section p {
+            color: var(--text-muted);
+            opacity: 0;
+        }
+        
+        /* Specific animation delays for the new sequence of paragraphs */
+        .hero-section .p-line-2 {
+            animation: fadeInTop 1s ease-out forwards 0.6s;
+        }
+        .hero-section .p-line-3 {
+            animation: fadeInTop 1s ease-out forwards 0.8s;
+        }
+        .hero-section .p-line-4 {
+            animation: fadeInTop 1s ease-out forwards 1.0s;
+        }
+
+
+        /* Image Styling */
+        .profile-img-container {
+            width: 350px;
+            height: 350px; 
+            margin: 0 auto;
+            border-radius: 50%;
+            border: 5px solid var(--primary-green);
+            box-shadow: 0 0 25px rgba(0, 255, 153, 0.7);
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+            opacity: 0;
+            /* Adjusted image animation delay to happen after text */
+            animation: fadeInScale 1.2s ease-out forwards 1.6s;
+            position: relative;
+            overflow: hidden;
+        }
+        .profile-img-container:hover {
+            transform: scale(1.03) rotate(-2deg);
+            box-shadow: 0 0 35px rgba(0, 255, 153, 0.9);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 5%; 
+            border-radius: 50%;
+            display: block;
+        }
+
+        /* --- Passion/About Card Styling --- */
+        .passion-card {
+            background: linear-gradient(45deg, var(--dark-card-bg), #242424);
+            border: 1px solid var(--primary-green);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 255, 153, 0.15);
+            transition: all 0.5s ease;
+            text-align: center;
+            padding: 3rem;
+        }
+        .passion-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(0, 255, 153, 0.4);
+        }
+        .passion-card h3 {
+            color: var(--primary-green);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite; 
+        }
+        .passion-card p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+        
+       
+        .btn-primary {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+            color: var(--dark-card-bg);
+            font-weight: bold;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        /* ADDED: Shared base style for hero CTA buttons to ensure they start hidden */
+        .hero-cta-button {
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #00cc7a;
+            border-color: #00cc7a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 153, 0.4);
+        }
+        
+        /* FIX: Updated hover for 'Get in Touch' button to avoid solid green background */
+        .btn-outline-light:hover {
+            background-color: rgba(0, 255, 153, 0.1) !important; /* Subtle green tint */
+            color: var(--primary-green) !important; /* Keep text color green */
+            border-color: var(--primary-green) !important;
+            transform: translateY(-3px); /* Subtle lift */
+            box-shadow: 0 5px 15px rgba(0, 255, 153, 0.2); /* Subtle shadow */
+        }
+
+        /* --- Cards (Skills & Projects) Styling - Pure CSS Hover/Focus Attraction --- */
+        .card {
+            background-color: var(--dark-card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-light); /* This is the target color for white text */
+            transition: transform 0.5s ease, box-shadow 0.5s ease, filter 0.5s ease;
+            overflow: hidden;
+            filter: brightness(0.9);
+        }
+        
+        .card:hover, .card:focus-within {
+            transform: translateY(-10px) rotate(0.5deg);
+            box-shadow: 0 15px 30px rgba(0, 255, 153, 0.3);
+            filter: brightness(1);
+        }
+
+        .skill-icon {
+            color: var(--primary-green);
+            font-size: 3rem;
+            margin-bottom: 15px;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .card:hover .skill-icon {
+            transform: scale(1.2) rotate(-5deg);
+        }
+        
+        .project-card .card-img-top {
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover .card-img-top {
+            transform: scale(1.1);
+        }
+
+        /* --- Social Links Enhanced Hover --- */
+        .social-links a {
+            color: var(--text-muted);
+            transition: color 0.3s, transform 0.3s;
+            display: inline-block;
+        }
+        .social-links a:hover {
+            color: var(--primary-green);
+            transform: scale(1.3) translateY(-5px);
+        }
+
+
+        /* --- Keyframe Animations (Initial Load Only) --- */
+        @keyframes fadeInTop {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes lineDraw {
+            from { width: 0; }
+            to { width: 60px; }
+        }
+        
+        @keyframes navUnderline {
+            from { width: 0; }
+            to { width: 70%; }
+        }
+        
+        @keyframes pulse {
+            0% { text-shadow: 0 0 5px rgba(0, 255, 153, 0.3); }
+            50% { text-shadow: 0 0 15px rgba(0, 255, 153, 0.8); }
+            100% { text-shadow: 0 0 5px rgba(0, 255, 153, 0.3); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">My portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <!-- FIXED: Home link starts neutral (not active) -->
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Me</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero-section text-white d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-7 hero-text-container">
+                    <h1 class="fw-bold">Hi, I'm Vinay Ganireddy</h1>
+                    
+                    <!-- UPDATED LINE 1: Removed "Fresher" -->
+                    <p class="lead my-4">
+                        Front-End Developer | Turning concepts into clean, accessible code.
+                    </p>
+                    
+                    <!-- NEW LINE ADDED: Using p-line-2 (0.6s delay) -->
+                    <p class="mb-3 p-line-2">
+                        Building intuitive and beautiful web experiences is my focus.
+                    </p>
+                    
+                    <!-- UPDATED LINE 2 (now line 3): Using p-line-3 (0.8s delay) -->
+                    <p class="mb-3 p-line-3">
+                        I specialize in transforming complex designs into elegant, efficient, and accessible user interfaces.
+                    </p>
+
+                    <!-- UPDATED LINE 3 (now line 4): Using p-line-4 (1.0s delay) -->
+                    <p class="mb-5 p-line-4">
+                        Proficient in HTML, CSS, JavaScript, and always eager to integrate new tools and frameworks.
+                    </p>
+                    <!-- Button animation delays are adjusted for the new text lines -->
+                    <!-- ADDED: hero-cta-button class to ensure initial opacity: 0 -->
+                    <a href="#projects" class="btn btn-primary btn-lg me-3 hero-cta-button" style="animation: fadeInTop 1s ease-out forwards 1.2s;">View My Work</a>
+                    <!-- ADDED: hero-cta-button class to ensure initial opacity: 0 -->
+                    <a href="#contact" class="btn btn-outline-light btn-lg hero-cta-button" style="color: var(--primary-green) !important; border-color: var(--primary-green) !important; animation: fadeInTop 1s ease-out forwards 1.4s;">Get in Touch</a>
+                </div>
+                <div class="col-md-5 text-center mt-5 mt-md-0">
+                    <!-- Image animation delay is adjusted for the new text lines -->
+                    <div class="profile-img-container">
+                        <!-- Ensure you have a file named G.VINAY.jpg in the same directory -->
+                        <img src="G.VINAY.jpg" alt="Vinay Ganireddy Profile" class="img-fluid profile-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. About Me Section (Replaced Passion Statement) -->
+    <section id="about" class="section-padding py-5">
+        <div class="container">
+            <h2 class="section-title">About My Journey</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="passion-card">
+                        <h3 class="mb-4">Eager to Build & Innovate</h3>
+                        <p>
+                            I am a highly motivated Fresher Front-End Developer with a strong foundation in core web technologies and a keen eye for responsive, user-centric design. My technical background spans HTML5, CSS3, JavaScript, and modern frameworks like React.js. I am dedicated to writing clean, maintainable code that directly translates into superior user experiences.
+                            <br><br>
+                            Beyond the interface, I also possess skills in SQL and data management, giving me a comprehensive view of the development lifecycle, from structure to presentation. I thrive on the challenge of turning complex requirements into elegant, efficient solutions and I am actively seeking an opportunity to apply this passion and skill set in a professional, collaborative environment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Skills Section (UNCHANGED) -->
+    <section id="skills" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="row text-center g-4">
+                
+                <!-- 1. Core Web Technologies (HTML, CSS, JavaScript) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card p-4 h-100" tabindex="0">
+                        <div class="card-body">
+                            <i class="skill-icon bi bi-code-slash"></i> 
+                            <h5 class="card-title fw-bold">Core Web</h5>
+                            <p class="card-text text-light">HTML5, CSS3, JavaScript (The foundational building blocks of the web).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Frameworks & UI (Bootstrap, React) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card p-4 h-100" tabindex="0">
+                        <div class="card-body">
+                            <i class="skill-icon bi bi-gear-fill"></i> 
+                            <h5 class="card-title fw-bold">Frameworks & UI</h5>
+                            <p class="card-text text-light">React.js (Component-based UIs) and Bootstrap 5 (Responsive styling).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Data Management (SQL, MS Excel) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card p-4 h-100" tabindex="0">
+                        <div class="card-body">
+                            <i class="skill-icon bi bi-database-fill"></i> 
+                            <h5 class="card-title fw-bold">Data Management</h5>
+                            <p class="card-text text-light">SQL (Relational database queries) and MS Excel (Data analysis/reporting).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Version Control (Git, GitHub) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card p-4 h-100" tabindex="0">
+                        <div class="card-body">
+                            <i class="skill-icon bi bi-tools"></i> 
+                            <h5 class="card-title fw-bold">Version Control</h5>
+                            <p class="card-text text-light">Git and GitHub (Collaborative source code management).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Projects Section (UPDATED with Images) -->
+    <section id="projects" class="section-padding" style="background-color: var(--dark-card-bg);">
+        <div class="container">
+            <h2 class="text-center section-title">Signature Projects</h2>
+            <div class="row g-4">
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card" tabindex="0">
+                        <!-- Project 1: Using uploaded image (image_c524e3.png) -->
+                        <img src="OIP (1).jpg" onerror="this.onerror=null;this.src='http://127.0.0.1:5500/samms.html/sdf.html#about';" class="card-img-top" alt="Simple Portfolio Website">
+                        <div class="card-body">
+                            <!-- Updated Project Title -->
+                            <h5 class="card-title fw-bold">Simple Portfolio Website</h5>
+                            <!-- Paragraph text is now light/white -->
+                            <p class="card-text">A responsive personal portfolio created using HTML5, CSS3, and the Bootstrap framework.</p>
+                            <!-- Added spacing to first button, kept href as placeholder -->
+                            <a href="http://127.0.0.1:5500/samms.html/sdf.html#about" class="btn btn-outline-primary mt-2 me-2">live</a>
+                            <!-- Added Code Repo Button with provided URL and a secondary style -->
+                            <a href="https://github.com/ganireddyvinay/task1html/blob/main/bootstrap" class="btn btn-outline-light mt-2" style="color: var(--primary-green) !important; border-color: var(--primary-green) !important;">Code Repo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card" tabindex="0">
+                        <!-- Project 2: Using uploaded image (Screenshot 2025-10-14 233135.png) -->
+                        <img src="Screenshot 2025-10-14 233135.png" onerror="this.onerror=null;this.src='https://placehold.co/400x250/1a1a1a/00ff99?text=To+Do+App+Screenshot';" class="card-img-top" alt="Interactive To-Do App Screenshot">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Interactive To-Do App</h5>
+                            <!-- Paragraph text is now light/white -->
+                            <p class="card-text">A pure JavaScript application focused on clean DOM manipulation and local storage integration.</p>
+                            <a href="#" class="btn btn-outline-primary mt-2">Code Repo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card" tabindex="0">
+                        <!-- Project 3: Using a more realistic placeholder to represent a modern landing page -->
+                        <img src="https://placehold.co/400x250/203040/92B7E0?text=Modern+Agency+Design" class="card-img-top" alt="Creative Agency Landing Page Mockup">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Creative Agency Landing Page</h5>
+                            <!-- Paragraph text is now light/white -->
+                            <p class="card-text">A mobile-first static page using advanced CSS techniques and animations (like this one!).</p>
+                            <a href="#" class="btn btn-outline-primary mt-2">View Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <h2 class="text-center section-title">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" id="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" id="message" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+                        </div>
+                    </form>
+                    
+                    <div class="social-links text-center mt-5">
+                        <a href="" class="mx-3 fs-4" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                        <a href="www.linkedin.com/in/ganireddyvinay" class="mx-3 fs-4" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="mx-3 fs-4" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0 text-muted">© 2024 Vinay Ganireddy Portfolio.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap's JavaScript is for the mobile navigation toggle only -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</body>
+</html>
